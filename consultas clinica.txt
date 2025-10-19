@@ -1,0 +1,106 @@
+1.-Agrega una columna "ESTADO" a la tabla "clinica_medicos":
+
+ALTER TABLE clinica_medicos
+ADD COLUMN ESTADO varchar(50);
+
+2.-Modifica el tipo de dato de la columna "DESCRIPCION" en "clinica_especialidades":
+
+ALTER TABLE clinica_especialidades
+MODIFY COLUMN DESCRIPTION decimal(11,0);
+
+3.-Elimina la columna "ESTADO" de la tabla "clinica_medicos":
+
+ALTER TABLE clinica_medicos
+DROP COLUMN ESTADO;
+
+4.-Elimina la tabla "clinica_citas":
+
+DROP table clinica_citas;
+
+5.-Inserta un registro en "clinica_especialidades":
+
+INSERT INTO clinica_especialidades (id_especialidad, nombre_especialidad)
+VALUES (8, 'Odontologo');
+
+6.-Actualiza el nombre de un médico en "clinica_medicos":
+
+UPDATE clinica_medicos
+SET nombre_medico = 'Dr. Juan Pérez'
+WHERE id_medico = 5; 
+
+
+7.-Elimina un registro de "clinica_pacientes":
+
+DELETE FROM clinica_pacientes
+WHERE id_paciente = 15;
+
+8-Selecciona todos los registros de "clinica_medicos":
+
+SELECT *
+FROM clinica_medicos;
+
+9.-Selecciona pacientes de una ciudad específica:
+
+SELECT *
+FROM clinica_pacientes
+WHERE ciudad = 'CiudadDeMexico';
+
+10.-Ordena los médicos por apellido:
+
+SELECT *
+FROM clinica_medicos
+ORDER BY apellido ASC;
+
+11.-Cuenta el número de citas por médico:
+
+SELECT id_medico, COUNT(*) AS total_citas
+FROM clinica_citas
+GROUP BY id_medico;
+
+12.-Filtra grupos con más de 5 citas:
+
+SELECT id_medico, COUNT(*) AS total_citas
+FROM clinica_citas
+GROUP BY id_medico
+HAVING COUNT(*) > 5;
+
+13.-Obtiene especialidades únicas:
+
+SELECT DISTINCT nombre_especialidad
+FROM clinica_especialidades;
+
+14.-Limita los resultados a 5 registros:
+
+SELECT *
+FROM clinica_medicos
+LIMIT 5;
+
+15.-Salta los primeros 5 registros y toma los siguientes 5:
+
+SELECT *
+FROM clinica_medicos
+LIMIT 5 OFFSET 5;
+
+16.-Calcula el pago máximo de las citas:
+
+SELECT MAX(pago) AS pago_maximo
+FROM clinica_citas;
+
+17.-Calcula el promedio de pago:
+
+SELECT AVG(pago) AS pago_promedio
+FROM clinica_citas;
+
+18.-Suma todos los pagos:
+
+SELECT SUM(pago) AS pago_total
+FROM clinica_citas;
+
+19.-Encuentra el pago mínimo:
+
+SELECT MIN(pago) AS pago_minimo
+FROM clinica_citas;
+
+20.-Vacía la tabla "clinica_citas":
+
+TRUNCATE TABLE clinica_citas;

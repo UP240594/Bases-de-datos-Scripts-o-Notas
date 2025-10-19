@@ -1,0 +1,95 @@
+1.- Cambia el nombre de la tabla a estados:
+
+RENAME TABLE ciudadesymd TO estados;
+
+2.- Seleccionar todos los datos:
+
+select * from ciudadesymd; 
+
+
+3.- Filtrar por estado específico:
+
+SELECT from 
+
+4.- Renombrar columnas IdCiudad a ID, Nombre a Estado, :
+
+ALTER TABLE estados 
+RENAME COLUMN IdCiudad TO ID;
+
+ALTER TABLE estados
+RENAME COLUMN Nombre TO estados;
+
+
+5.- Ordenar por extensión (LADA) :
+
+SELECT Lada from estados ORDER BY Lada;
+
+6.- Crear una nueva tabla:
+
+
+CREATE TABLE personas(
+ID_Persona int auto_increment primary key NOT NULL, 
+nombre varchar(50) NOT NULL ,
+edad int (11) NOT NULL
+);
+
+
+7.- Insertar datos en la nueva tabla:
+
+insert into personas(ID_Persona,nombre,edad) 
+VALUES
+(1,"Oli","18");
+
+
+8.- Actualizar un registro (cambiar gobernador):
+
+UPDATE estados SET gobernador = 'Nuevo Gobernador' WHERE nombre_estado = 'Jalisco';
+
+9.-Actualizar múltiples columnas (En un solo query):
+
+UPDATE estados SET partido_politico = 'Independiente', poblacion_total = 1800000 WHERE id_estado = 5;
+
+10.- Contar el total de estados:
+
+SELECT COUNT(*) FROM estados;
+
+11.- Sumar total de municipios:
+
+SELECT SUM(numero_municipios) FROM estados;
+
+12.- Promedio de extensión:
+
+SELECT AVG(extension) FROM estados;
+
+
+13.- Máximo número de hombres:
+
+SELECT MAX(hombres) FROM estados;
+
+
+14.- Mínimo número de mujeres:
+
+SELECT MIN(mujeres) FROM estados;
+
+15.- Agrupar por partido político:
+
+
+SELECT partido_politico, COUNT(*) AS total_estados FROM estados GROUP BY partido_politico;
+
+16.-Filtrar grupos con más de 5 estados:
+
+SELECT partido_politico, COUNT(*) FROM estados GROUP BY partido_politico HAVING COUNT(*) > 5;
+
+17.- Usar LIKE para buscar estados con "A":
+
+
+SELECT nombre_estado FROM estados WHERE nombre_estado LIKE '%A%';
+
+18.- Usar LIKE con comodín en medio:
+
+SELECT nombre_estado FROM estados WHERE nombre_estado LIKE 'C%s';
+
+19.- Limitar resultados a 5 registros:
+
+
+SELECT * FROM estados ORDER BY nombre_estado ASC LIMIT 5;

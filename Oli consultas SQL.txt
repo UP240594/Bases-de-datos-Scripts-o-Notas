@@ -1,0 +1,42 @@
+1. Seleccionar todos los clientes
+SELECT * FROM clientes;
+
+2. Listar nombres y ciudades de clientes
+SELECT nombre, ciudad FROM clientes;
+
+3. Filtrar clientes de una ciudad específica
+SELECT * FROM clientes WHERE ciudad = 'Bilbao';
+
+4. Ordenar productos por precio de menor a mayor
+SELECT * FROM productos ORDER BY precio ASC;
+
+5. Contar el número total de productos
+SELECT COUNT(*) FROM productos;
+
+6. Calcular el precio promedio de los productos
+SELECT AVG(precio) FROM productos;
+
+7. Encontrar el producto más caro
+SELECT nombre_producto, precio FROM productos ORDER BY precio DESC LIMIT 1;
+
+8. Encontrar el producto más barato
+SELECT nombre_producto, precio FROM productos ORDER BY precio ASC LIMIT 1;
+
+9. Sumar el total de todos los pedidos
+SELECT SUM(total) FROM pedidos;
+
+10. Contar pedidos por estado
+SELECT COUNT(*) FROM pedidos WHERE estado = 'Entregado';
+
+11. Actualizar el stock de un producto
+UPDATE productos SET stock = 0 WHERE nombre_producto = 'Zapatillas Run';
+
+12. Eliminar pedidos cancelados
+DELETE FROM pedidos WHERE estado = 'Cancelado';
+
+
+13. Listar los 5 productos con menor stock
+SELECT nombre_producto, stock FROM productos ORDER BY stock ASC LIMIT 5;
+
+
+

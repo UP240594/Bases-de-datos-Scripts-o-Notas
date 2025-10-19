@@ -1,0 +1,24 @@
+SELECT count(distinct pais) AS conteo_paises from ciudades_paises;  // Este código funciona, para seleccionar la columna contar los registros poner un nombre a la nueva tabla con el nuevo valor y seleccionar la tabla donde esta este mismo.
+
+
+
+SELECT * FROM paises_mundo.ciudades_paises LIMIT 3 OFFSET 3; // Seleccionamos todo de la base de datos.Seleccionamos el nombre de la tabla y ponemos que no muestre los primeros 3 y los últimos 3, con el limit y OFFSET.
+
+Group BY : ordena los datos por grupos, cuando en los enunciados nos ponen algo asi de "Ordernar ciudad y país POR pais": Significa que usemos el group by.
+
+
+SELECT pais , SUM(clientes) AS paises_SumaDeClientes , AVG (poblacion) AS promedioClientes
+FROM paises_mundo.ciudades_paises
+group by pais;
+
+SELECT pais , SUM(clientes)  paises_SumaDeClientes
+group by pais
+having SUM(clientes) > 20000;
+
+
+
+
+SELECT pais , SUM(clientes)  paises_SumaDeClientes , count(ciudad) AS numCiudad
+FROM ciudades_paises
+group by pais
+having SUM(clientes) > 10000 AND numCiudad > 1; 

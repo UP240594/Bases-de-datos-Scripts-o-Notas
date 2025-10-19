@@ -1,0 +1,31 @@
+1. Seleccionar todos lo1.	Seleccionar todos los clientes
+SELECT*FROM Clientes;
+2.Listar nombres y ciudades de clientes
+SELECT nombre, ciudad FROM clientes;
+3.Filtrar clientes de una ciudad específica
+SELECT * FROM clientes WHERE ciudad = 'Madrid';
+4.Ordenar productos por precio de menor a mayor
+SELECT * FROM productos ORDER BY precio ASC;
+5.Contar el número total de productos 
+SELECT COUNT(*) AS total_productos FROM productos;
+6.Calcular el precio promedio de los productos
+SELECT AVG(precio) AS precio_promedio FROM productos;
+7.Encontrar el producto más caro
+SELECT * FROM productos WHERE precio = (SELECT MAX(precio) FROM productos);
+8.Encontrar el producto más barato
+SELECT * FROM productos ORDER BY precio ASC LIMIT 1;
+9.Sumar el total de todos los pedidos
+SELECT SUM(total) AS total_pedidos FROM pedidos;
+10.Contar pedidos por estado
+SELECT estado, COUNT(*) AS cantidad_pedidos 
+FROM pedidos
+ GROUP BY estado;
+11.Actualizar el stock de un producto
+12.UPDATE productos 
+13.SET stock = 20 
+14.WHERE id_producto = 102;
+
+12. Eliminar pedidos cancelados
+13. Listar los 5 productos con menor stock
+SELECT * FROM productos ORDER BY stock ASC LIMIT 5;
+
